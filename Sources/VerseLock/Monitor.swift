@@ -35,6 +35,7 @@ final class Monitor {
         }
         workspace.addObserver(self, selector: #selector(appQuit), name: NSWorkspace.didTerminateApplicationNotification, object: nil)
 
+        observe(.default, UserDefaults.didChangeNotification.rawValue) { $0.conditions.enabled = Settings.enabled }
         observe(.default, Notification.Name.NSProcessInfoPowerStateDidChange.rawValue) { $0.updatePower() }
         observe(.default, ProcessInfo.thermalStateDidChangeNotification.rawValue) { $0.updatePower() }
         // The "limited" source fires only on plugging in or out, not on every percent.
@@ -45,11 +46,6 @@ final class Monitor {
             MainActor.assumeIsolated { monitor.updatePower() }
         }, context)?.takeRetainedValue()
         if let source { CFRunLoopAddSource(CFRunLoopGetMain(), source, .commonModes) }
-    }
-
-    func setEnabled(_ enabled: Bool) {
-        Settings.enabled = enabled
-        conditions.enabled = enabled
     }
 
     private func observe(_ center: NotificationCenter, _ name: String, _ action: @escaping @MainActor (Monitor) -> Void) {

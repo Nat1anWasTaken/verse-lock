@@ -18,10 +18,18 @@ private func ready(_ change: (inout Conditions) -> Void = { _ in }) -> Condition
 
 @Test func savesPower() {
     #expect(Policy.budget(ready { $0.onBattery = true }, Limits()) == 60)
-    #expect(Policy.budget(ready { $0.onBattery = true }, Limits(battery: 0)) == nil)
+    #expect(Policy.budget(ready { $0.onBattery = true }, Limits(onBattery: false)) == nil)
+    #expect(Policy.budget(ready(), Limits(onBattery: false)) == 600)
     #expect(Policy.budget(ready { $0.lowPowerMode = true }, Limits()) == nil)
     #expect(Policy.budget(ready { $0.hot = true }, Limits()) == nil)
     #expect(Policy.budget(ready { $0.displayAwake = false }, Limits()) == nil)
+}
+
+@Test func followsTheUsersChoices() {
+    #expect(Policy.budget(ready(), Limits(pluggedIn: 0)) == .infinity)
+    #expect(Policy.budget(ready { $0.onBattery = true }, Limits(pluggedIn: 0)) == 60)
+    #expect(Policy.budget(ready { $0.onBattery = true }, Limits(battery: 0)) == .infinity)
+    #expect(Policy.budget(ready { $0.lowPowerMode = true }, Limits(inLowPowerMode: true)) == 600)
 }
 
 @Test func waitsForTheRestOfTheIdleDelay() {

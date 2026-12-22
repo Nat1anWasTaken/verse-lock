@@ -16,20 +16,27 @@ Then choose **Sign In to Spotify…** in the menu bar item. The app has its own 
 
 ## Settings
 
-Set with `defaults write tw.nath.verse-lock <key> <value>`.
+Choose **Settings…** in the menu bar item. Everything there can also be set with `defaults write tw.nath.verse-lock <key> <value>`, including values the window doesn't offer.
 
 | Key | Default | |
 | --- | --- | --- |
-| `url` | `https://verse.nath.tw/?lock&still` | Page to show (https only). `lock` hides Verse's controls and ignores input; `still` stops the background moving, to save power. Signing in opens the same address without parameters |
+| `enabled` | `true` | Show Verse on the lock screen |
 | `idleSeconds` | `5` | Time without input before it fades in |
-| `pluggedInSeconds` | `600` | Longest time on screen when plugged in; `0` for never |
-| `batterySeconds` | `60` | The same on battery |
+| `pluggedInSeconds` | `600` | Longest time on screen when plugged in; `0` for no limit |
+| `showOnBattery` | `true` | Show on battery at all |
+| `batterySeconds` | `60` | Longest time on screen on battery; `0` for no limit |
+| `background` | `still` | `still`, `movingWhenPluggedIn` or `moving` |
+| `showInLowPowerMode` | `false` | |
+| `returnAfterInput` | `true` | Fade in again after input, without locking again |
+| `fadeSeconds` | `1.2` | Length of the fade in |
+| `url` | `https://verse.nath.tw/?lock` | Page to show (https only). `lock` hides Verse's controls and ignores input. Signing in opens the same address without parameters |
 
 ## Power
 
 - The web view exists only while Verse is loading or on screen.
 - Unlocked, or with nothing playing, the app has no timers and waits for system notifications.
-- It never shows in Low Power Mode, when the Mac is hot, or with the display asleep.
+- It never shows when the Mac is hot or with the display asleep, nor in Low Power Mode unless you allow it.
+- Verse's background holds still unless you turn its movement on. That is most of the page's GPU work.
 - Locked and playing, it keeps the display on through the idle delay, because the lock screen would otherwise turn it off after 5 seconds.
 - When its time is up it lets the display sleep, and stays away until the display wakes or the Mac is locked again.
 

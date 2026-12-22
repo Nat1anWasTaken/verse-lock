@@ -16,12 +16,14 @@ final class Overlay: NSObject, WKNavigationDelegate {
     private var titleObservation: NSKeyValueObservation?
     private var timeout: Timer?
     private var lockScreen: LockScreenSpace?
+    private var fade: TimeInterval = 0
 
     var isActive: Bool { window != nil }
 
     /// Loads Verse unseen, then fades it in once it has a song on screen.
-    func show(_ url: URL, aboveLockScreen: Bool) {
+    func show(_ url: URL, fade: TimeInterval, aboveLockScreen: Bool) {
         guard window == nil else { return }
+        self.fade = fade
         guard let screen = NSScreen.screens.first else { return fail("no display") }
         if aboveLockScreen, lockScreen == nil {
             lockScreen = LockScreenSpace()
@@ -93,7 +95,7 @@ final class Overlay: NSObject, WKNavigationDelegate {
         timeout?.invalidate()
         timeout = nil
         NSAnimationContext.runAnimationGroup { context in
-            context.duration = 1.2
+            context.duration = fade
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
             window.animator().alphaValue = 1
         }

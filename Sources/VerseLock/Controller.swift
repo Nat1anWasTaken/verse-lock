@@ -20,7 +20,7 @@ final class Controller {
     private var displayAssertion = IOPMAssertionID(0)
     private var activity: NSObjectProtocol?
     private var previewing = false
-    /// Verse had its time, or failed to load. Nothing more until the display has
+    /// Verse had its time, failed to load, or was dismissed for good. Nothing more until the display has
     /// slept and woken, or the Mac is unlocked and locked again.
     private var done = false
 
@@ -78,17 +78,18 @@ final class Controller {
         hideAt = shownAt.addingTimeInterval(budget)
         holdDisplay(for: budget + 5)
         log.info("Opening Verse")
-        overlay.show(Settings.url, aboveLockScreen: aboveLockScreen)
+        overlay.show(Settings.url(onBattery: monitor.conditions.onBattery), fade: Settings.fade, aboveLockScreen: aboveLockScreen)
         if overlay.isActive { watchForInput() }
     }
 
-    /// Has its own timeout, so a bug here can't keep the display lit.
+    /// Has its own timeout, so a bug here can't keep the display lit, unless the
+    /// user chose no limit.
     private func holdDisplay(for seconds: TimeInterval) {
         let previous = displayAssertion
         displayAssertion = 0
         IOPMAssertionCreateWithDescription(
             kIOPMAssertPreventUserIdleDisplaySleep as CFString, "Verse on the lock screen" as CFString, nil, nil, nil,
-            seconds, kIOPMAssertionTimeoutActionRelease as CFString, &displayAssertion)
+            seconds.isFinite ? seconds : 0, kIOPMAssertionTimeoutActionRelease as CFString, &displayAssertion)
         // Released after taking the new one, so there is no gap between them.
         if previous != 0 { IOPMAssertionRelease(previous) }
     }
@@ -103,6 +104,7 @@ final class Controller {
             let slack = controller.previewing ? 0.5 : 0
             if controller.idleTime() < Date().timeIntervalSince(controller.shownAt) - slack {
                 log.info("Closing Verse: input")
+                guard Settings.returnAfterInput || controller.previewing else { return controller.finish() }
                 controller.close()
                 controller.update()
             } else if Date() >= controller.hideAt ?? .distantPast {
