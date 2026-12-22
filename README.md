@@ -2,6 +2,24 @@
 
 Shows [Verse](https://verse.nath.tw/) on the macOS lock screen while Spotify is playing, on this Mac or on another device as long as Spotify is open here. After 5 seconds without input it fades in; any input, a pause or unlocking fades it out. The Mac stays locked throughout.
 
+## Install
+
+1. Download `Verse-Lock.zip` from the latest release, open it, and drag **Verse Lock** to Applications.
+2. Open it. macOS blocks it the first time, because the app isn't notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down and choose **Open Anyway**.
+3. Choose **Sign In to Spotify…** from the speech bubble in the menu bar. If it asks for a Client ID, use one from an app of your own at <https://developer.spotify.com/dashboard>, or ask whoever sent you this for theirs. They have to add your Spotify account to their app first.
+
+To update, quit the app and replace it with the new version. macOS may ask you to allow it again.
+
+## Release
+
+Push a version tag. GitHub Actions tests the app, builds it for Apple silicon and Intel, and publishes the release:
+
+```sh
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+Running the workflow by hand builds the same zip without publishing it.
+
 ## Build
 
 Needs the Xcode command line tools and macOS 14 or later.
