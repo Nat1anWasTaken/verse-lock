@@ -3,7 +3,8 @@ name: Release
 on:
   push:
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
-  # Builds the zip without publishing a release.
+  # On a branch, builds the zip without publishing it. On a tag, publishes: the
+  # "Bump version" workflow uses that.
   workflow_dispatch:
 
 permissions:

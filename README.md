@@ -12,13 +12,13 @@ To update, quit the app and replace it with the new version. macOS may ask you t
 
 ## Release
 
-Push a version tag. GitHub Actions tests the app, builds it for Apple silicon and Intel, and publishes the release:
+On GitHub, open **Actions → Bump version → Run workflow** and choose patch, minor or major. It tags `main` with the next version, and the Release workflow then tests the app, builds it for Apple silicon and Intel, and publishes it. The same from a terminal:
 
 ```sh
-git tag v0.1.0 && git push origin v0.1.0
+gh workflow run bump.yml -f part=minor
 ```
 
-Running the workflow by hand builds the same zip without publishing it.
+The version comes from the tag alone, so there is no number to change in the source. Running the Release workflow by hand on `main` builds the zip without publishing it.
 
 ## Build
 
