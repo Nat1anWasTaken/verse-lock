@@ -4,11 +4,14 @@ import VerseLockCore
 /// User defaults, e.g. `defaults write tw.nath.verse-lock batterySeconds 0`.
 enum Settings {
     private static let defaults = UserDefaults.standard
+    /// `lock` keeps Verse idle, without controls, and deaf to input. `still` stops
+    /// the background moving, which is most of the GPU work.
+    private static let defaultURL = "https://verse.nath.tw/?lock&still"
 
     static func registerDefaults() {
         defaults.register(defaults: [
             "enabled": true,
-            "url": "https://verse.nath.tw/",
+            "url": defaultURL,
             "idleSeconds": 5.0,
             "pluggedInSeconds": 600.0,
             "batterySeconds": 60.0,
@@ -23,7 +26,7 @@ enum Settings {
     /// The page shown on the lock screen, with Verse's display parameters.
     static var url: URL {
         guard let url = defaults.string(forKey: "url").flatMap(URL.init(string:)), url.scheme == "https" else {
-            return URL(string: "https://verse.nath.tw/")!
+            return URL(string: defaultURL)!
         }
         return url
     }

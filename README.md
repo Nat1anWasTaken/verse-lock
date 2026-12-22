@@ -1,6 +1,6 @@
 # Verse Lock
 
-Shows [Verse](https://verse.nath.tw/) on the macOS lock screen while Spotify is playing. After 5 seconds without input it fades in; any input, a pause or unlocking fades it out. The Mac stays locked throughout.
+Shows [Verse](https://verse.nath.tw/) on the macOS lock screen while Spotify is playing, on this Mac or on another device as long as Spotify is open here. After 5 seconds without input it fades in; any input, a pause or unlocking fades it out. The Mac stays locked throughout.
 
 ## Build
 
@@ -20,7 +20,7 @@ Set with `defaults write tw.nath.verse-lock <key> <value>`.
 
 | Key | Default | |
 | --- | --- | --- |
-| `url` | `https://verse.nath.tw/` | Page to show, with any parameters (https only) |
+| `url` | `https://verse.nath.tw/?lock&still` | Page to show (https only). `lock` hides Verse's controls and ignores input; `still` stops the background moving, to save power. Signing in opens the same address without parameters |
 | `idleSeconds` | `5` | Time without input before it fades in |
 | `pluggedInSeconds` | `600` | Longest time on screen when plugged in; `0` for never |
 | `batterySeconds` | `60` | The same on battery |
