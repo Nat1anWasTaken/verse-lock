@@ -60,7 +60,7 @@ Choose **Settings…** in the menu bar item. Everything there can also be set wi
 
 ## Private APIs
 
-There is no public way to draw above the lock screen. `LockScreenSpace.swift` uses SkyLight, and `WebView.swift` turns off two WebKit behaviours. A macOS update can break these. They are looked up at run time, so the app then stops showing Verse and logs why:
+There is no public way to draw above the lock screen. `LockScreenSpace.swift` uses SkyLight, `Cursor.swift` uses it to hide the pointer from the background, and `WebView.swift` turns off two WebKit behaviours. A macOS update can break these. They are looked up at run time, so the app then stops showing Verse, or leaves the pointer visible, and logs why:
 
 ```sh
 log show --last 10m --info --predicate 'subsystem == "tw.nath.verse-lock"'

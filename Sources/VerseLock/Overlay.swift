@@ -69,6 +69,7 @@ final class Overlay: NSObject, WKNavigationDelegate {
     }
 
     func hide(animated: Bool = true) {
+        Cursor.show()
         timeout?.invalidate()
         timeout = nil
         titleObservation = nil
@@ -94,6 +95,7 @@ final class Overlay: NSObject, WKNavigationDelegate {
         titleObservation = nil
         timeout?.invalidate()
         timeout = nil
+        Cursor.hide()
         NSAnimationContext.runAnimationGroup { context in
             context.duration = fade
             context.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
